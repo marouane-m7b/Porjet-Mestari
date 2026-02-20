@@ -4,11 +4,16 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
-\usepackage[hidelinks]{hyperref}
+\usepackage{amssymb}
 
 % Theme
 \usetheme{Madrid}
 \usecolortheme{default}
+
+% Hyperref settings (beamer loads it automatically)
+\hypersetup{
+    hidelinks
+}
 
 % Informations
 \title{Comparaison de Métaheuristiques pour le TSP}
@@ -17,7 +22,9 @@
 \institute{
     Master SDIA/GESII \\
     ENSET Mohammedia \\
-    Université Hassan II de Casablanca
+    Université Hassan II de Casablanca \\
+    \\
+    \textit{Encadrant: Prof. MESTARI}
 }
 \date{Année Universitaire 2025-2026}
 
@@ -141,7 +148,7 @@ C & 80 & 456 & $[0, 100]^2$ \\
 
 \vspace{0.5cm}
 \begin{alertblock}{Architecture}
-Package Python modulaire: \texttt{algorithmes\_metaheuristiques}
+Package Python modulaire: \texttt{algorithmes\textunderscore metaheuristiques}
 \end{alertblock}
 \end{frame}
 
@@ -275,7 +282,7 @@ Package Python modulaire: \texttt{algorithmes\_metaheuristiques}
 
 \begin{frame}{Architecture Logicielle}
 \begin{block}{Package Python Professionnel}
-\texttt{algorithmes\_metaheuristiques/}
+\texttt{algorithmes\textunderscore metaheuristiques/}
 \begin{itemize}
     \item 10 fichiers Python
     \item Classe de base commune
@@ -388,6 +395,8 @@ Temps réel & Recuit Simulé \\
 Master SDIA/GESII
 
 ENSET Mohammedia
+
+\textit{Encadrant: Prof. MESTARI}
 
 Année 2025-2026
 \end{center}

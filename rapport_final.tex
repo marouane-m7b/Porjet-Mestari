@@ -33,7 +33,9 @@
     \\
     Master SDIA/GESII \\
     ENSET Mohammedia \\
-    Université Hassan II de Casablanca
+    Université Hassan II de Casablanca \\
+    \\
+    \textit{Encadrant: Prof. MESTARI}
 }
 \date{Année Universitaire 2025-2026}
 
@@ -216,17 +218,36 @@ Une nouvelle solution est acceptée si elle améliore la solution courante ou si
 Le projet est organisé en package Python professionnel:
 
 \begin{lstlisting}
-algorithmes_metaheuristiques/
-  __init__.py
-  base_metaheuristique.py
-  hill_climbing_best.py
-  hill_climbing_first.py
-  hill_climbing_multi.py
-  recuit_simule.py
-  recherche_tabou.py
-  grasp.py
-  vns.py
-  ils.py
+projet_tsp/
+  code/
+    algorithmes_metaheuristiques/
+      __init__.py
+      base_metaheuristique.py
+      hill_climbing_best.py
+      hill_climbing_first.py
+      hill_climbing_multi.py
+      recuit_simule.py
+      recherche_tabou.py
+      grasp.py
+      vns.py
+      ils.py
+    
+    modele_tsp.py
+    algorithmes.py
+    experimentation.py
+    visualisation.py
+    graphiques_avances.py
+    graphiques_supplementaires.py
+    analyse.py
+    
+    donnees/
+      Instance_A.tsp
+      Instance_B.tsp
+      Instance_C.tsp
+    
+    resultats/
+      Instance_*_resultats.json
+      *.png (15 graphiques)
 \end{lstlisting}
 
 \subsection{Modularité}
