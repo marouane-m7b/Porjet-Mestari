@@ -4,7 +4,10 @@ Recuit Simulé pour le TSP
 import random
 import numpy as np
 from typing import List, Tuple
-from base_metaheuristique import MetaheuristiqueBase
+from .base_metaheuristique import MetaheuristiqueBase
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from modele_tsp import InstanceTSP
 
 

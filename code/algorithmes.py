@@ -1,14 +1,19 @@
 """
 Implémentations des métaheuristiques pour le TSP
-Ce fichier importe toutes les classes pour compatibilité avec le code existant
+Ce fichier importe toutes les classes depuis le package algorithmes_metaheuristiques
 """
 
-# Importer toutes les classes depuis les fichiers séparés
-from base_metaheuristique import MetaheuristiqueBase
-from hill_climbing import HillClimbing
-from hill_climbing_multi import HillClimbingMultiDemarrage
-from recuit_simule import RecuitSimule
-from recherche_tabou import RechercheTabou
+# Importer toutes les classes depuis le package
+from algorithmes_metaheuristiques import (
+    MetaheuristiqueBase,
+    HillClimbing,
+    HillClimbingMultiDemarrage,
+    RecuitSimule,
+    RechercheTabou,
+    GRASP,
+    VNS,
+    ILS
+)
 
 # Exporter toutes les classes
 __all__ = [
@@ -16,5 +21,8 @@ __all__ = [
     'HillClimbing',
     'HillClimbingMultiDemarrage',
     'RecuitSimule',
-    'RechercheTabou'
+    'RechercheTabou',
+    'GRASP',
+    'VNS',
+    'ILS'
 ]
