@@ -76,12 +76,12 @@ def tester_fonctionnalites():
         return False
     
     try:
-        from algorithmes import HillClimbing
-        hc = HillClimbing(inst, 'meilleur')
+        from algorithmes import HillClimbingBest
+        hc = HillClimbingBest(inst)
         tour, cout = hc.executer(max_eval=50)
-        print(f"✅ Hill Climbing: cout={cout:.2f}, evals={hc.evaluations}")
+        print(f"✅ Hill Climbing Best: cout={cout:.2f}, evals={hc.evaluations}")
     except Exception as e:
-        print(f"❌ Hill Climbing: {e}")
+        print(f"❌ Hill Climbing Best: {e}")
         return False
     
     try:
@@ -131,7 +131,7 @@ def main():
     print("="*60)
     print("\n📝 Fichiers Python vérifiés:")
     print("   ✅ modele_tsp.py")
-    print("   ✅ algorithmes.py (5 métaheuristiques)")
+    print("   ✅ algorithmes.py (8 métaheuristiques)")
     print("   ✅ experimentation.py")
     print("   ✅ visualisation.py")
     print("   ✅ analyse.py")

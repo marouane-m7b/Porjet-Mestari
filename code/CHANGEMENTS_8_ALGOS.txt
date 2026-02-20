@@ -1,0 +1,123 @@
+═══════════════════════════════════════════════════════════════════════════
+  MISE À JOUR COMPLÈTE POUR 8 ALGORITHMES
+═══════════════════════════════════════════════════════════════════════════
+
+✅ FICHIERS MODIFIÉS:
+
+1. code/algorithmes_metaheuristiques/__init__.py
+   - Supprimé: import HillClimbing (ancienne classe avec paramètre)
+   - Conservé: HillClimbingBest, HillClimbingFirst (classes séparées)
+   - Total: 8 classes exportées
+
+2. code/algorithmes.py
+   - Supprimé: import HillClimbing
+   - Conservé: 8 classes distinctes
+   - Exports: HC_Best, HC_First, HCMD, RS, Tabou, GRASP, VNS, ILS
+
+3. code/experimentation.py
+   - Mis à jour: imports pour 8 algorithmes
+   - Mis à jour: executer_toutes_experiences() avec 8 algorithmes
+   - Ajouté: GRASP (alpha=0.3)
+   - Ajouté: VNS (k_max=3)
+   - Ajouté: ILS (perturbation_force=4)
+   - Remplacé: HC_Meilleur → HC_Best
+   - Remplacé: HC_Premier → HC_First
+
+4. code/visualisation.py
+   - Agrandi: figure de comparaison (12→14 largeur)
+   - Ajouté: 3 couleurs supplémentaires pour les nouveaux algos
+   - Ajouté: rotation des labels (45°) pour lisibilité
+   - Agrandi: tableau récapitulatif (12→14 largeur)
+   - Ajusté: taille de police (10→9) et échelle (2→1.8)
+
+5. code/graphiques_avances.py
+   - Mis à jour: graphique_temps_vs_qualite() avec 8 algos
+   - Ajouté: couleurs et marqueurs pour GRASP, VNS, ILS
+   - Mis à jour: graphique_passage_echelle() avec 8 algos
+   - Ajouté: vérification de présence des algos dans résultats
+   - Mis à jour: graphique_robustesse() avec 8 algos
+   - Ajusté: largeur des barres (0.15→0.1)
+   - Mis à jour: graphique_heatmap_performances()
+   - Ajouté: détection automatique des algorithmes disponibles
+   - Ajouté: gestion des valeurs manquantes (np.nan)
+
+6. code/analyse.py
+   - Mis à jour: conclusions pour 8 algorithmes
+   - Ajouté: descriptions de HC_Best et HC_First séparément
+   - Ajouté: descriptions de GRASP, VNS, ILS
+   - Mis à jour: recommandations par taille d'instance
+
+7. code/tester_tout.py
+   - Remplacé: test HillClimbing → HillClimbingBest
+   - Mis à jour: message "5 métaheuristiques" → "8 métaheuristiques"
+
+8. code/tout_generer.py
+   - Mis à jour: "30 runs × 5 algos" → "30 runs × 8 algos"
+   - Mis à jour: "75/70 points" → "90+/70 points"
+   - Mis à jour: message bonus
+
+9. code/README.md
+   - Mis à jour: description complète pour 8 algorithmes
+   - Ajouté: structure du package algorithmes_metaheuristiques/
+   - Ajouté: descriptions des 4 nouveaux algorithmes
+   - Mis à jour: total exécutions (450 → 720)
+   - Mis à jour: score potentiel (75 → 90+)
+   - Ajouté: noms des étudiants (Mahboub Marouane & Abderahim Farahi)
+
+10. rapport_final.tex
+    - Déjà mis à jour avec 8 algorithmes
+    - 8 pages complètes
+    - Descriptions de tous les algorithmes
+
+11. presentation_finale.tex
+    - Déjà mis à jour avec 8 algorithmes
+    - 15 slides
+    - Comparaisons et résultats
+
+═══════════════════════════════════════════════════════════════════════════
+  FICHIERS NETTOYÉS:
+═══════════════════════════════════════════════════════════════════════════
+
+✅ Supprimé: code/algorithmes_metaheuristiques/__pycache__/hill_climbing.cpython-312.pyc
+✅ Nettoyé: tous les fichiers .aux, .log, .nav, .out, .snm, .toc
+
+═══════════════════════════════════════════════════════════════════════════
+  LES 8 ALGORITHMES:
+═══════════════════════════════════════════════════════════════════════════
+
+1. HC_Best          - Hill Climbing meilleure amélioration
+2. HC_First         - Hill Climbing première amélioration  
+3. HCMD             - Hill Climbing Multi-Départ
+4. RS               - Recuit Simulé
+5. Tabou            - Recherche Tabou [BONUS]
+6. GRASP            - Greedy Randomized Adaptive Search [BONUS]
+7. VNS              - Variable Neighborhood Search [BONUS]
+8. ILS              - Iterated Local Search [BONUS]
+
+═══════════════════════════════════════════════════════════════════════════
+  PROCHAINES ÉTAPES:
+═══════════════════════════════════════════════════════════════════════════
+
+1. Tester les imports:
+   python code/test_imports.py
+
+2. Générer tous les résultats:
+   python code/tout_generer.py
+
+3. Compiler le rapport:
+   pdflatex rapport_final.tex
+
+4. Compiler la présentation:
+   pdflatex presentation_finale.tex
+
+═══════════════════════════════════════════════════════════════════════════
+  STATISTIQUES:
+═══════════════════════════════════════════════════════════════════════════
+
+- Algorithmes: 8 (4 requis + 4 bonus)
+- Instances: 3 (20, 50, 80 villes)
+- Exécutions par algo: 30
+- Total exécutions: 720
+- Score potentiel: 90+/70 points
+
+═══════════════════════════════════════════════════════════════════════════

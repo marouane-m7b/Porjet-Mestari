@@ -6,7 +6,8 @@ Ce fichier importe toutes les classes depuis le package algorithmes_metaheuristi
 # Importer toutes les classes depuis le package
 from algorithmes_metaheuristiques import (
     MetaheuristiqueBase,
-    HillClimbing,
+    HillClimbingBest,
+    HillClimbingFirst,
     HillClimbingMultiDemarrage,
     RecuitSimule,
     RechercheTabou,
@@ -18,7 +19,8 @@ from algorithmes_metaheuristiques import (
 # Exporter toutes les classes
 __all__ = [
     'MetaheuristiqueBase',
-    'HillClimbing',
+    'HillClimbingBest',
+    'HillClimbingFirst',
     'HillClimbingMultiDemarrage',
     'RecuitSimule',
     'RechercheTabou',

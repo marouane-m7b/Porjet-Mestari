@@ -6,7 +6,8 @@ import time
 import json
 from typing import Dict, List
 from modele_tsp import InstanceTSP
-from algorithmes import HillClimbing, HillClimbingMultiDemarrage, RecuitSimule, RechercheTabou
+from algorithmes import (HillClimbingBest, HillClimbingFirst, HillClimbingMultiDemarrage, 
+                         RecuitSimule, RechercheTabou, GRASP, VNS, ILS)
 
 class Experimentation:
     """Exécuter et analyser les expériences"""
@@ -69,27 +70,24 @@ class Experimentation:
         print(f"{'='*60}")
         
         self.executer_algorithme(
-            "HC_Meilleur", 
-            HillClimbing, 
+            "HC_Best", 
+            HillClimbingBest, 
             nb_executions=nb_executions, 
-            max_eval=max_eval,
-            type_amelioration='meilleur'
+            max_eval=max_eval
         )
         
         self.executer_algorithme(
-            "HC_Premier", 
-            HillClimbing, 
+            "HC_First", 
+            HillClimbingFirst, 
             nb_executions=nb_executions, 
-            max_eval=max_eval,
-            type_amelioration='premier'
+            max_eval=max_eval
         )
         
         self.executer_algorithme(
             "HCMD", 
             HillClimbingMultiDemarrage, 
             nb_executions=nb_executions, 
-            max_eval=max_eval,
-            type_amelioration='meilleur'
+            max_eval=max_eval
         )
         
         self.executer_algorithme(
@@ -108,6 +106,30 @@ class Experimentation:
             nb_executions=nb_executions, 
             max_eval=max_eval,
             tenure_tabou=10
+        )
+        
+        self.executer_algorithme(
+            "GRASP", 
+            GRASP, 
+            nb_executions=nb_executions, 
+            max_eval=max_eval,
+            alpha=0.3
+        )
+        
+        self.executer_algorithme(
+            "VNS", 
+            VNS, 
+            nb_executions=nb_executions, 
+            max_eval=max_eval,
+            k_max=3
+        )
+        
+        self.executer_algorithme(
+            "ILS", 
+            ILS, 
+            nb_executions=nb_executions, 
+            max_eval=max_eval,
+            perturbation_force=4
         )
     
     def afficher_resume(self):

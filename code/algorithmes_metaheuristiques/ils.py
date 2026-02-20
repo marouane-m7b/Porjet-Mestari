@@ -5,7 +5,7 @@ Recherche locale itérée avec perturbations
 import random
 from typing import List, Tuple
 from .base_metaheuristique import MetaheuristiqueBase
-from .hill_climbing import HillClimbing
+from .hill_climbing_best import HillClimbingBest
 import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -46,7 +46,7 @@ class ILS(MetaheuristiqueBase):
             tour_initial = self.instance.tour_aleatoire()
         
         # Recherche locale initiale
-        hc = HillClimbing(self.instance, type_amelioration='meilleur')
+        hc = HillClimbingBest(self.instance)
         tour_courant, cout_courant = hc.executer(tour_initial=tour_initial, max_eval=2000)
         self.evaluations += hc.evaluations
         
@@ -63,7 +63,7 @@ class ILS(MetaheuristiqueBase):
             
             # Recherche locale sur la solution perturbée
             max_eval_local = min(2000, max_eval - self.evaluations)
-            hc = HillClimbing(self.instance, type_amelioration='meilleur')
+            hc = HillClimbingBest(self.instance)
             tour_local, cout_local = hc.executer(
                 tour_initial=tour_perturbe,
                 max_eval=max_eval_local

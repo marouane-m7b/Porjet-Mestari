@@ -3,7 +3,7 @@ Hill Climbing Multi-Départ pour le TSP
 """
 from typing import List, Tuple
 from .base_metaheuristique import MetaheuristiqueBase
-from .hill_climbing import HillClimbing
+from .hill_climbing_best import HillClimbingBest
 import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -11,11 +11,10 @@ from modele_tsp import InstanceTSP
 
 
 class HillClimbingMultiDemarrage(MetaheuristiqueBase):
-    """Hill Climbing Multi-départ"""
+    """Hill Climbing Multi-départ (utilise HC Best par défaut)"""
     
-    def __init__(self, instance: InstanceTSP, type_amelioration: str = 'meilleur'):
+    def __init__(self, instance: InstanceTSP):
         super().__init__(instance)
-        self.type_amelioration = type_amelioration
     
     def executer(self, max_eval: int = 10000) -> Tuple[List[int], float]:
         """Exécuter le hill climbing multi-départ"""
@@ -28,8 +27,8 @@ class HillClimbingMultiDemarrage(MetaheuristiqueBase):
             if self.evaluations >= max_eval:
                 break
             
-            # Créer une nouvelle instance de Hill Climbing
-            hc = HillClimbing(self.instance, self.type_amelioration)
+            # Créer une nouvelle instance de Hill Climbing Best
+            hc = HillClimbingBest(self.instance)
             tour, cout = hc.executer(max_eval=max_eval_par_depart)
             
             # Mettre à jour les statistiques

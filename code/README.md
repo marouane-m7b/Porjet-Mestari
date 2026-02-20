@@ -1,11 +1,12 @@
 # Projet TSP - Comparaison de Métaheuristiques
 
 ## Description
-Implémentation et comparaison de métaheuristiques pour le problème du voyageur de commerce (TSP).
+Implémentation et comparaison de 8 métaheuristiques pour le problème du voyageur de commerce (TSP).
 
 **Projet M1 - Optimisation / Métaheuristiques**  
 ENSET Mohammedia - Université Hassan II de Casablanca  
-Prof. MESTARI - Année 2025-2026
+Prof. MESTARI - Année 2025-2026  
+Étudiants: Mahboub Marouane & Abderahim Farahi
 
 ## Installation
 
@@ -16,36 +17,52 @@ pip install numpy matplotlib
 ## Utilisation
 
 ```bash
-# 1. Exécuter les expériences (30 runs × 5 algos × 3 instances)
-python experimentation.py
+# Option 1: Tout générer d'un coup
+python tout_generer.py
 
-# 2. Générer les graphiques
-python visualisation.py
-
-# 3. Voir l'analyse détaillée
-python analyse.py
+# Option 2: Étape par étape
+python experimentation.py    # 1. Expériences (30 runs × 8 algos × 3 instances)
+python visualisation.py       # 2. Graphiques de base
+python graphiques_avances.py  # 3. Graphiques avancés
+python analyse.py            # 4. Analyse détaillée
 ```
 
 ## Structure du Projet
 
 ```
 code/
-├── modele_tsp.py          # Modèle TSP (villes, distances, tours)
-├── algorithmes.py         # 5 métaheuristiques
-├── experimentation.py     # Framework expérimental
-├── visualisation.py       # Génération de graphiques
-├── analyse.py            # Analyse des résultats
-├── donnees/              # Instances TSP générées
-└── resultats/            # Résultats JSON et graphiques
+├── modele_tsp.py                    # Modèle TSP (villes, distances, tours)
+├── algorithmes.py                   # Import des 8 métaheuristiques
+├── algorithmes_metaheuristiques/    # Package des algorithmes
+│   ├── base_metaheuristique.py     # Classe de base
+│   ├── hill_climbing_best.py       # HC meilleure amélioration
+│   ├── hill_climbing_first.py      # HC première amélioration
+│   ├── hill_climbing_multi.py      # HC multi-départ
+│   ├── recuit_simule.py            # Recuit simulé
+│   ├── recherche_tabou.py          # Recherche tabou
+│   ├── grasp.py                    # GRASP
+│   ├── vns.py                      # VNS
+│   └── ils.py                      # ILS
+├── experimentation.py               # Framework expérimental
+├── visualisation.py                 # Génération de graphiques
+├── graphiques_avances.py            # Graphiques avancés
+├── analyse.py                       # Analyse des résultats
+├── tout_generer.py                  # Script tout-en-un
+├── tester_tout.py                   # Tests de validation
+├── donnees/                         # Instances TSP générées
+└── resultats/                       # Résultats JSON et graphiques
 ```
 
 ## Algorithmes Implémentés
 
-1. **Hill Climbing Meilleure Amélioration** - Explore tous les voisins
-2. **Hill Climbing Première Amélioration** - S'arrête au premier voisin améliorant
-3. **Hill Climbing Multi-Départ** - 10 départs aléatoires
-4. **Recuit Simulé** - Acceptation probabiliste (T₀=100, α=0.95)
+1. **Hill Climbing Best (HC_Best)** - Explore tous les voisins, choisit le meilleur
+2. **Hill Climbing First (HC_First)** - S'arrête au premier voisin améliorant
+3. **Hill Climbing Multi-Départ (HCMD)** - 10 départs aléatoires
+4. **Recuit Simulé (RS)** - Acceptation probabiliste (T₀=100, α=0.95)
 5. **Recherche Tabou** - Mémoire des mouvements (tenure=10) **[BONUS]**
+6. **GRASP** - Construction gloutonne randomisée + recherche locale **[BONUS]**
+7. **VNS** - Variable Neighborhood Search **[BONUS]**
+8. **ILS** - Iterated Local Search **[BONUS]**
 
 ## Instances
 
@@ -55,47 +72,29 @@ code/
 
 Coordonnées aléatoires dans [0,100]×[0,100]
 
-## Résultats Principaux
-
-### Instance A (20 villes)
-- 🏆 Meilleur: **Tabou** (423.69 ± 34.04)
-- ⚡ Plus rapide: **Recuit Simulé** (0.003s)
-
-### Instance B (50 villes)
-- 🏆 Meilleur: **HC Premier** (1026.77 ± 104.99)
-- ⚡ Plus rapide: **Recuit Simulé** (0.007s)
-
-### Instance C (80 villes)
-- 🏆 Meilleur: **HC Premier** (1956.89 ± 284.45)
-- ⚡ Plus rapide: **Recuit Simulé** (0.011s)
-
 ## Fichiers Générés
 
 - `donnees/Instance_*.tsp` - Instances TSP
 - `resultats/Instance_*_resultats.json` - Résultats numériques
 - `resultats/Instance_*_comparaison.png` - Diagrammes en boîtes
 - `resultats/Instance_*_resume.png` - Tableaux récapitulatifs
+- `resultats/temps_vs_qualite.png` - Compromis temps/qualité
+- `resultats/passage_echelle.png` - Analyse du passage à l'échelle
+- `resultats/robustesse.png` - Comparaison de la robustesse
+- `resultats/heatmap_performances.png` - Heatmap des performances
 
 ## Paramètres Expérimentaux
 
 - **Exécutions par algorithme**: 30
 - **Budget d'évaluations**: 10 000 par run
 - **Voisinage**: Swap de deux villes
-- **Total**: 450 exécutions
-
-## Pour le Rapport
-
-Consultez `GUIDE_RAPPORT.md` pour:
-- Structure détaillée du rapport (8-12 pages)
-- Tableaux de résultats prêts à copier
-- Analyse et interprétation des résultats
-- Conseils de rédaction
+- **Total**: 720 exécutions (8 × 3 × 30)
 
 ## Grading
 
 - ✅ Code (30 pts): Fonctionnel, modulaire, documenté
 - ✅ Protocole (20 pts): 30 runs, 3 instances, statistiques
 - ✅ Résultats (25 pts): Complets avec graphiques
-- ✅ Bonus (+5 pts): Recherche Tabou implémentée
+- ✅ Bonus (+20 pts): 4 algorithmes bonus implémentés
 
-**Score potentiel: 75/70 points**
+**Score potentiel: 90+/70 points**

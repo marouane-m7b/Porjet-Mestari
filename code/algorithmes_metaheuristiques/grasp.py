@@ -5,7 +5,7 @@ Construction gloutonne randomisée + Hill Climbing
 import random
 from typing import List, Tuple
 from .base_metaheuristique import MetaheuristiqueBase
-from .hill_climbing import HillClimbing
+from .hill_climbing_best import HillClimbingBest
 import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -69,8 +69,8 @@ class GRASP(MetaheuristiqueBase):
             tour_initial = self.construction_gloutonne_randomisee()
             cout_initial = self.evaluer(tour_initial)
             
-            # Phase de recherche locale (Hill Climbing)
-            hc = HillClimbing(self.instance, type_amelioration='meilleur')
+            # Phase de recherche locale (Hill Climbing Best)
+            hc = HillClimbingBest(self.instance)
             tour_ameliore, cout_ameliore = hc.executer(
                 tour_initial=tour_initial,
                 max_eval=max_eval_par_iteration - 1

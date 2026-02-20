@@ -40,36 +40,57 @@ def analyser_resultats():
     print("PRINCIPALES CONCLUSIONS:")
     print("="*80)
     print("""
-1. RECUIT SIMULÉ (RS):
-   - Temps d'exécution le plus rapide sur toutes les instances
-   - Bonne capacité d'exploration
-   - Qualité de solution modérée
+1. HILL CLIMBING BEST (HC_Best):
+   - Explore tous les voisins avant de choisir
+   - Plus lent mais trouve souvent de meilleures solutions locales
+   - Bon pour les petites instances
    
-2. RECHERCHE TABOU:
-   - Meilleures performances globales sur les petites instances
-   - Bon équilibre entre qualité et cohérence
-   - Mécanisme de mémoire efficace pour éviter les cycles
+2. HILL CLIMBING FIRST (HC_First):
+   - Accepte la première amélioration trouvée
+   - Plus rapide que HC_Best
+   - Exploration plus dynamique
    
-3. HILL CLIMBING (HC):
-   - HC_Premier trouve souvent de meilleures solutions que HC_Meilleur
-   - Exploration plus efficace avec première amélioration
-   - Peut rester bloqué dans des optima locaux
-   
-4. HILL CLIMBING MULTI-DÉPART (HCMD):
+3. HILL CLIMBING MULTI-DÉPART (HCMD):
    - Plus cohérent que le HC à départ unique
    - Coût de calcul plus élevé
    - Bon pour éviter les mauvais optima locaux
    
-5. PASSAGE À L'ÉCHELLE:
-   - RS passe le mieux à l'échelle avec la taille du problème (temps constant)
-   - Les variantes HC montrent un temps croissant avec le nombre de villes
-   - La dégradation de la qualité varie selon l'algorithme
+4. RECUIT SIMULÉ (RS):
+   - Temps d'exécution rapide
+   - Bonne capacité d'exploration grâce à l'acceptation probabiliste
+   - Qualité de solution modérée à bonne
    
-6. RECOMMANDATIONS:
-   - Pour les petites instances (≤20 villes): Recherche Tabou
-   - Pour les instances moyennes (50 villes): HC_Premier
-   - Pour les grandes instances (≥80 villes): Recuit Simulé
-   - Pour la robustesse: HCMD
+5. RECHERCHE TABOU:
+   - Bonnes performances globales
+   - Bon équilibre entre qualité et cohérence
+   - Mécanisme de mémoire efficace pour éviter les cycles
+   
+6. GRASP:
+   - Construction gloutonne randomisée + recherche locale
+   - Bon équilibre exploration/exploitation
+   - Performances stables
+   
+7. VNS (Variable Neighborhood Search):
+   - Exploration systématique de différents voisinages
+   - Très efficace pour échapper aux optima locaux
+   - Performances robustes sur différentes tailles
+   
+8. ILS (Iterated Local Search):
+   - Perturbations pour échapper aux optima locaux
+   - Bon compromis temps/qualité
+   - Efficace sur instances moyennes et grandes
+   
+9. PASSAGE À L'ÉCHELLE:
+   - RS et ILS passent bien à l'échelle
+   - VNS et GRASP montrent une bonne robustesse
+   - Les variantes HC sont plus sensibles à la taille
+   
+10. RECOMMANDATIONS:
+   - Pour les petites instances (≤20 villes): Recherche Tabou ou VNS
+   - Pour les instances moyennes (50 villes): GRASP ou ILS
+   - Pour les grandes instances (≥80 villes): ILS ou VNS
+   - Pour la robustesse: VNS ou HCMD
+   - Pour la rapidité: RS ou HC_First
 """)
     
     print("="*80)

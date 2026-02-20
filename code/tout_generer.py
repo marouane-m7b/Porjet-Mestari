@@ -38,7 +38,7 @@ def main():
     
     # Étape 1: Expériences
     if not executer_commande(
-        "Étape 1/4: Exécution des expériences (30 runs × 5 algos × 3 instances)",
+        "Étape 1/4: Exécution des expériences (30 runs × 8 algos × 3 instances)",
         "experimentation.py"
     ):
         print("\n⚠️  Erreur lors des expériences. Arrêt.")
@@ -93,7 +93,7 @@ def main():
    2. Compiler la présentation: pdflatex presentation_template.tex
    3. Vérifier CHECKLIST_FINALE.md
 
-🏆 Score potentiel: 75/70 points (avec bonus Tabou)
+🏆 Score potentiel: 90+/70 points (avec 4 algorithmes bonus)
     """)
 
 if __name__ == "__main__":

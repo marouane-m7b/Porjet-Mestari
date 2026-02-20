@@ -37,14 +37,15 @@ def tracer_tour_tsp(instance: InstanceTSP, tour: List[int], titre: str = "Tour T
 
 def tracer_boites_comparaison(resultats: Dict, nom_instance: str):
     """Créer un diagramme en boîtes comparant les performances des algorithmes"""
-    fig, ax = plt.subplots(figsize=(12, 6))
+    fig, ax = plt.subplots(figsize=(14, 6))
     
     algorithmes = list(resultats.keys())
     donnees_couts = [resultats[algo]['couts'] for algo in algorithmes]
     
     bp = ax.boxplot(donnees_couts, tick_labels=algorithmes, patch_artist=True)
     
-    couleurs = ['lightblue', 'lightgreen', 'lightyellow', 'lightcoral', 'lightpink']
+    couleurs = ['lightblue', 'lightgreen', 'lightyellow', 'lightcoral', 'lightpink', 
+                'lavender', 'peachpuff', 'lightcyan']
     for patch, couleur in zip(bp['boxes'], couleurs):
         patch.set_facecolor(couleur)
     
@@ -52,12 +53,13 @@ def tracer_boites_comparaison(resultats: Dict, nom_instance: str):
     ax.set_ylabel('Longueur du Tour')
     ax.set_title(f'Comparaison des Algorithmes - {nom_instance}')
     ax.grid(True, alpha=0.3, axis='y')
+    plt.xticks(rotation=45, ha='right')
     
     return fig
 
 def creer_tableau_resume(resultats: Dict, nom_instance: str):
     """Créer une figure de tableau récapitulatif"""
-    fig, ax = plt.subplots(figsize=(12, 4))
+    fig, ax = plt.subplots(figsize=(14, 6))
     ax.axis('tight')
     ax.axis('off')
     
@@ -81,8 +83,8 @@ def creer_tableau_resume(resultats: Dict, nom_instance: str):
                       colWidths=[0.2, 0.2, 0.2, 0.2, 0.2])
     
     tableau.auto_set_font_size(False)
-    tableau.set_fontsize(10)
-    tableau.scale(1, 2)
+    tableau.set_fontsize(9)
+    tableau.scale(1, 1.8)
     
     for i in range(5):
         tableau[(0, i)].set_facecolor('#4CAF50')
