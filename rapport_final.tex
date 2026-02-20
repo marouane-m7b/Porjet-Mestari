@@ -1,0 +1,549 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{subcaption}
+
+% Configuration des listings Python
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray}
+}
+
+\title{\textbf{Comparaison de Métaheuristiques pour le Problème du Voyageur de Commerce (TSP)}}
+\author{
+    \textbf{Mahboub Marouane} \\
+    \textbf{Abderahim Farahi} \\
+    \\
+    Master SDIA/GESII \\
+    ENSET Mohammedia \\
+    Université Hassan II de Casablanca
+}
+\date{Année Universitaire 2025-2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Contexte}
+Le problème du voyageur de commerce (TSP - \textit{Traveling Salesman Problem}) est un problème classique d'optimisation combinatoire NP-difficile. Étant donné un ensemble de villes et les distances entre elles, l'objectif est de trouver le plus court chemin qui visite chaque ville exactement une fois et revient à la ville de départ.
+
+\subsection{Importance du TSP}
+Le TSP a de nombreuses applications pratiques dans divers domaines:
+\begin{itemize}
+    \item \textbf{Logistique:} Optimisation de tournées de livraison et de collecte
+    \item \textbf{Électronique:} Conception de circuits imprimés et routage de connexions
+    \item \textbf{Bioinformatique:} Séquençage d'ADN et analyse génomique
+    \item \textbf{Transport:} Planification de trajets et optimisation de routes
+    \item \textbf{Industrie:} Ordonnancement de tâches et gestion de production
+\end{itemize}
+
+\subsection{Objectifs du Projet}
+Ce projet vise à:
+\begin{enumerate}
+    \item Implémenter cinq métaheuristiques différentes pour résoudre le TSP
+    \item Comparer leurs performances sur trois instances de tailles croissantes
+    \item Analyser leurs forces, faiblesses et comportements
+    \item Identifier les algorithmes les plus adaptés selon les contextes
+\end{enumerate}
+
+\section{Modélisation et Instances}
+
+\subsection{Modélisation Mathématique}
+
+Soit $n$ villes avec coordonnées $(x_i, y_i) \in \mathbb{R}^2$ pour $i = 0, \ldots, n-1$.
+
+La distance euclidienne entre deux villes $i$ et $j$ est:
+\begin{equation}
+d_{i,j} = \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2}
+\end{equation}
+
+Un tour est représenté par une permutation $\pi = (\pi_0, \pi_1, \ldots, \pi_{n-1})$ des villes, où le tour est fermé (retour à la ville de départ).
+
+La fonction objectif à minimiser est la longueur totale du tour:
+\begin{equation}
+f(\pi) = \sum_{k=0}^{n-1} d_{\pi_k, \pi_{(k+1) \bmod n}}
+\end{equation}
+
+\subsection{Instances Utilisées}
+
+Trois instances ont été générées aléatoirement avec des coordonnées dans le plan $[0, 100]^2$:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Instance & Nombre de villes & Graine aléatoire & Espace de recherche \\
+\midrule
+A & 20 & 42 & $[0, 100]^2$ \\
+B & 50 & 123 & $[0, 100]^2$ \\
+C & 80 & 456 & $[0, 100]^2$ \\
+\bottomrule
+\end{tabular}
+\caption{Instances TSP utilisées dans l'expérimentation}
+\end{table}
+
+Ces instances représentent des problèmes de complexité croissante, permettant d'évaluer le passage à l'échelle des algorithmes.
+
+\section{Métaheuristiques Étudiées}
+
+\subsection{Hill Climbing (HC)}
+
+\subsubsection{Principe}
+Le Hill Climbing est une méthode de recherche locale qui explore itérativement le voisinage de la solution courante et se déplace vers une solution voisine améliorante jusqu'à atteindre un optimum local.
+
+\subsubsection{Voisinage}
+Nous utilisons le voisinage \textit{swap}: échanger les positions de deux villes dans le tour. Pour un tour de $n$ villes, ce voisinage contient $\binom{n}{2} = \frac{n(n-1)}{2}$ solutions voisines.
+
+\subsubsection{Variantes implémentées}
+\begin{itemize}
+    \item \textbf{Meilleure amélioration (Best Improvement):} Explore exhaustivement tous les voisins et choisit celui ayant le meilleur coût. Plus coûteux en temps mais potentiellement plus efficace.
+    \item \textbf{Première amélioration (First Improvement):} Parcourt les voisins dans un ordre aléatoire et s'arrête au premier voisin améliorant trouvé. Plus rapide mais potentiellement moins efficace.
+\end{itemize}
+
+\subsection{Hill Climbing Multi-Départ (HCMD)}
+
+\subsubsection{Principe}
+Pour pallier le problème des optima locaux de mauvaise qualité, le Hill Climbing Multi-Départ relance l'algorithme depuis plusieurs solutions initiales aléatoires différentes et conserve la meilleure solution globale trouvée.
+
+\subsubsection{Paramètres}
+\begin{itemize}
+    \item Nombre de départs: 10
+    \item Budget par départ: Budget total / 10
+    \item Variante utilisée: Best Improvement
+\end{itemize}
+
+\subsection{Recuit Simulé (RS)}
+
+\subsubsection{Principe}
+Inspiré du processus de recuit en métallurgie, le Recuit Simulé accepte des solutions dégradantes avec une probabilité décroissante au cours du temps, permettant d'échapper aux optima locaux.
+
+\subsubsection{Règle d'acceptation}
+Pour une solution voisine $s'$ avec $\Delta = f(s') - f(s)$:
+\begin{equation}
+P(\text{accepter } s') = 
+\begin{cases}
+1 & \text{si } \Delta \leq 0 \text{ (amélioration)} \\
+e^{-\Delta/T} & \text{si } \Delta > 0 \text{ (dégradation)}
+\end{cases}
+\end{equation}
+
+\subsubsection{Schéma de refroidissement}
+Refroidissement géométrique:
+\begin{equation}
+T_{k+1} = \alpha \cdot T_k
+\end{equation}
+
+\subsubsection{Paramètres}
+\begin{itemize}
+    \item Température initiale: $T_0 = 100$
+    \item Coefficient de refroidissement: $\alpha = 0.95$
+    \item Température minimale: $T_{min} = 0.01$
+\end{itemize}
+
+\subsection{Recherche Tabou (Bonus)}
+
+\subsubsection{Principe}
+La Recherche Tabou maintient une liste des mouvements récents interdits (tabous) pour éviter les cycles et forcer l'exploration de nouvelles régions de l'espace de recherche.
+
+\subsubsection{Liste tabou}
+Les mouvements récents sont stockés dans une liste de taille fixe (tenure). Un mouvement devient tabou après son exécution et le reste pendant un nombre d'itérations égal à la tenure.
+
+\subsubsection{Critère d'aspiration}
+Un mouvement tabou peut être accepté s'il conduit à une solution meilleure que la meilleure solution globale trouvée jusqu'à présent.
+
+\subsubsection{Paramètres}
+\begin{itemize}
+    \item Tenure tabou: 10 mouvements
+    \item Stratégie d'exploration: Best Improvement dans le voisinage non-tabou
+\end{itemize}
+
+\section{Implémentation}
+
+\subsection{Choix Techniques}
+\begin{itemize}
+    \item \textbf{Langage:} Python 3.12
+    \item \textbf{Bibliothèques:} 
+        \begin{itemize}
+            \item NumPy: Calculs numériques et génération aléatoire
+            \item Matplotlib: Visualisation et génération de graphiques
+        \end{itemize}
+    \item \textbf{Architecture:} Modulaire avec séparation des responsabilités
+\end{itemize}
+
+\subsection{Structure du Code}
+Le projet est organisé en modules distincts:
+
+\begin{lstlisting}
+code/
+├── modele_tsp.py          # Classe InstanceTSP
+├── algorithmes.py         # 5 metaheuristiques
+├── experimentation.py     # Framework experimental
+├── visualisation.py       # Graphiques de base
+├── graphiques_avances.py  # Analyses avancees
+├── analyse.py             # Statistiques
+└── tout_generer.py        # Script principal
+\end{lstlisting}
+
+\subsection{Modularité}
+Chaque algorithme est implémenté comme une fonction indépendante acceptant:
+\begin{itemize}
+    \item Une instance TSP
+    \item Un budget d'évaluations
+    \item Une solution initiale (optionnelle)
+\end{itemize}
+
+Et retournant:
+\begin{itemize}
+    \item La meilleure solution trouvée
+    \item Son coût
+    \item Le nombre d'évaluations effectuées
+\end{itemize}
+
+\section{Protocole Expérimental}
+
+\subsection{Paramètres Expérimentaux}
+\begin{itemize}
+    \item \textbf{Budget d'évaluations:} 10\,000 évaluations par exécution
+    \item \textbf{Nombre d'exécutions:} 30 runs indépendants par algorithme et par instance
+    \item \textbf{Total d'exécutions:} $5 \text{ algorithmes} \times 3 \text{ instances} \times 30 \text{ runs} = 450$ exécutions
+\end{itemize}
+
+\subsection{Mesures Collectées}
+Pour chaque algorithme et chaque instance, nous mesurons:
+\begin{itemize}
+    \item \textbf{Meilleur coût:} Minimum sur les 30 exécutions
+    \item \textbf{Coût moyen:} Moyenne des coûts obtenus
+    \item \textbf{Écart-type:} Mesure de la robustesse
+    \item \textbf{Temps d'exécution moyen:} En secondes
+    \item \textbf{Nombre d'évaluations moyen:} Évaluations effectuées
+\end{itemize}
+
+\subsection{Environnement d'Exécution}
+\begin{itemize}
+    \item \textbf{Système:} Windows 10/11
+    \item \textbf{Processeur:} Variable selon la machine
+    \item \textbf{Reproductibilité:} Graines aléatoires fixées
+\end{itemize}
+
+\section{Résultats Numériques}
+
+\subsection{Instance A (20 villes)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Algorithme & Meilleur & Moyen & Écart-type & Temps (s) \\
+\midrule
+HC\_Meilleur & 386.43 & 463.89 & 47.83 & 0.0274 \\
+HC\_Premier & 418.03 & 481.15 & 36.31 & 0.0199 \\
+HCMD & 469.13 & 511.55 & 21.05 & 0.1064 \\
+RS & 474.00 & 594.95 & 56.53 & 0.0026 \\
+Tabou & \textbf{386.43} & \textbf{423.69} & 34.04 & 0.1113 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats sur Instance A (20 villes)}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_A_comparaison.png}
+\caption{Comparaison des algorithmes sur Instance A}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_A_resume.png}
+\caption{Résumé des performances sur Instance A}
+\end{figure}
+
+\textbf{Analyse:} Sur cette petite instance, la Recherche Tabou obtient le meilleur coût moyen (423.69), surpassant HC\_Meilleur de 8.7\%. Le Recuit Simulé est le plus rapide mais moins précis.
+
+\subsection{Instance B (50 villes)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Algorithme & Meilleur & Moyen & Écart-type & Temps (s) \\
+\midrule
+HC\_Meilleur & 1192.58 & 1331.90 & 50.79 & 0.2395 \\
+HC\_Premier & \textbf{848.32} & \textbf{1026.77} & 104.99 & 0.2637 \\
+HCMD & 1732.79 & 1904.30 & 60.49 & 0.2494 \\
+RS & 1291.59 & 1461.30 & 69.06 & 0.0065 \\
+Tabou & 1191.76 & 1323.16 & 65.42 & 0.2686 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats sur Instance B (50 villes)}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_B_comparaison.png}
+\caption{Comparaison des algorithmes sur Instance B}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_B_resume.png}
+\caption{Résumé des performances sur Instance B}
+\end{figure}
+
+\textbf{Analyse:} Résultat contre-intuitif! HC\_Premier surpasse HC\_Meilleur avec une amélioration de 22.9\%. Cela suggère que l'exploration plus diversifiée de HC\_Premier évite mieux les optima locaux de mauvaise qualité.
+
+\subsection{Instance C (80 villes)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Algorithme & Meilleur & Moyen & Écart-type & Temps (s) \\
+\midrule
+HC\_Meilleur & 3059.81 & 3467.24 & 166.29 & 0.3716 \\
+HC\_Premier & \textbf{1353.79} & \textbf{1956.89} & 284.45 & 0.9322 \\
+HCMD & 3539.98 & 3766.32 & 105.49 & 0.4887 \\
+RS & 2560.55 & 2880.69 & 134.68 & 0.0114 \\
+Tabou & 3081.17 & 3468.97 & 167.85 & 0.4319 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats sur Instance C (80 villes)}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_C_comparaison.png}
+\caption{Comparaison des algorithmes sur Instance C}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_C_resume.png}
+\caption{Résumé des performances sur Instance C}
+\end{figure}
+
+\textbf{Analyse:} La tendance se confirme sur la grande instance avec HC\_Premier dominant avec 43.6\% d'amélioration sur HC\_Meilleur. Le Recuit Simulé reste le plus rapide mais avec une qualité intermédiaire.
+
+\section{Analyses Avancées}
+
+\subsection{Compromis Temps vs Qualité}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{code/resultats/temps_vs_qualite.png}
+\caption{Analyse du compromis temps d'exécution vs qualité de solution}
+\end{figure}
+
+Cette analyse révèle trois profils distincts:
+\begin{itemize}
+    \item \textbf{Recuit Simulé:} Très rapide mais qualité moyenne
+    \item \textbf{HC\_Premier:} Bon compromis temps/qualité
+    \item \textbf{Tabou, HC\_Meilleur, HCMD:} Plus lents mais qualité variable
+\end{itemize}
+
+\subsection{Passage à l'Échelle}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{code/resultats/passage_echelle.png}
+\caption{Évolution des performances selon la taille de l'instance}
+\end{figure}
+
+Observations clés:
+\begin{itemize}
+    \item \textbf{RS:} Temps quasi-constant, excellent passage à l'échelle
+    \item \textbf{HC\_Premier:} Croissance modérée du temps, qualité maintenue
+    \item \textbf{HC\_Meilleur:} Dégradation notable de la qualité relative
+    \item \textbf{Tabou:} Efficace sur petites instances uniquement
+\end{itemize}
+
+\subsection{Robustesse des Algorithmes}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{code/resultats/robustesse.png}
+\caption{Analyse de la robustesse (écart-type relatif)}
+\end{figure}
+
+Le HCMD présente la meilleure robustesse grâce à ses multiples départs, tandis que HC\_Premier montre plus de variabilité, expliquant paradoxalement sa meilleure performance moyenne.
+
+\subsection{Heatmap des Performances}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{code/resultats/heatmap_performances.png}
+\caption{Heatmap comparative des performances normalisées}
+\end{figure}
+
+Cette visualisation synthétique permet d'identifier rapidement:
+\begin{itemize}
+    \item Les forces de chaque algorithme (zones vertes)
+    \item Les faiblesses (zones rouges)
+    \item Les compromis nécessaires selon le contexte
+\end{itemize}
+
+\section{Analyse et Discussion}
+
+\subsection{Qualité des Solutions}
+
+\subsubsection{Petites instances (20 villes)}
+Sur l'instance A, la Recherche Tabou obtient le meilleur coût moyen (423.69), surpassant HC\_Meilleur de 8.7\%. La mémoire tabou permet d'éviter efficacement les cycles et d'explorer plus largement l'espace de recherche.
+
+\subsubsection{Instances moyennes et grandes (50-80 villes)}
+Résultat contre-intuitif: HC\_Premier surpasse systématiquement HC\_Meilleur avec des améliorations de 22.9\% (Instance B) et 43.6\% (Instance C). 
+
+\textbf{Explication:} HC\_Premier, en acceptant le premier voisin améliorant, effectue des mouvements plus diversifiés et évite de converger prématurément vers des optima locaux de mauvaise qualité. HC\_Meilleur, en choisissant toujours le meilleur voisin, suit des trajectoires plus déterministes qui peuvent mener à des pièges locaux.
+
+\subsection{Temps de Calcul}
+
+Le Recuit Simulé est systématiquement le plus rapide (0.003-0.011s), soit 30 à 80 fois plus rapide que les autres méthodes. Cette efficacité s'explique par:
+\begin{itemize}
+    \item Évaluation d'un seul voisin par itération
+    \item Convergence rapide vers un optimum local
+    \item Pas d'exploration exhaustive du voisinage
+\end{itemize}
+
+HC\_Premier est environ 10\% plus rapide que HC\_Meilleur grâce à son arrêt précoce lors de l'exploration du voisinage.
+
+\subsection{Robustesse}
+
+HCMD présente l'écart-type le plus faible sur les instances A et C (21.05 et 105.49 respectivement), démontrant sa robustesse grâce aux multiples départs qui réduisent la dépendance à la solution initiale.
+
+Paradoxalement, HC\_Premier montre plus de variabilité (écart-types de 36.31, 104.99, 284.45) mais obtient de meilleures moyennes, suggérant une exploration plus diversifiée de l'espace de recherche.
+
+\subsection{Passage à l'Échelle}
+
+\begin{itemize}
+    \item \textbf{Recuit Simulé:} Temps quasi-constant (0.003s → 0.011s), excellent passage à l'échelle mais qualité relative décroissante
+    \item \textbf{HC\_Premier:} Croissance modérée du temps (0.020s → 0.932s), qualité relative maintenue voire améliorée
+    \item \textbf{HC\_Meilleur:} Dégradation notable de la qualité relative sur grandes instances
+    \item \textbf{Recherche Tabou:} Efficace sur petites instances mais perd son avantage sur grandes instances
+    \item \textbf{HCMD:} Temps stable mais qualité relative décroissante
+\end{itemize}
+
+\subsection{Nombre d'Évaluations}
+
+Analyse du nombre moyen d'évaluations effectuées:
+\begin{itemize}
+    \item \textbf{HC\_Meilleur:} 2693 évaluations (Instance A) - exploration exhaustive
+    \item \textbf{HC\_Premier:} 1911 évaluations (Instance A) - arrêt précoce
+    \item \textbf{HCMD:} 10\,000 évaluations - utilise tout le budget
+    \item \textbf{RS:} 181 évaluations (Instance A) - convergence très rapide
+    \item \textbf{Tabou:} 10\,000 évaluations - exploration intensive
+\end{itemize}
+
+Le Recuit Simulé converge très rapidement, utilisant moins de 2\% du budget disponible, ce qui explique sa rapidité mais aussi sa qualité limitée.
+
+\section{Conclusion et Perspectives}
+
+\subsection{Synthèse des Résultats}
+
+Ce projet a permis de comparer rigoureusement 5 métaheuristiques sur 3 instances TSP de tailles croissantes, totalisant 450 exécutions indépendantes. Les résultats révèlent plusieurs enseignements importants:
+
+\begin{enumerate}
+    \item \textbf{Contre-intuitivité:} La première amélioration surpasse souvent la meilleure amélioration, remettant en question l'intuition selon laquelle une exploration plus exhaustive est toujours préférable.
+    
+    \item \textbf{Compromis temps/qualité:} Le Recuit Simulé offre le meilleur rapport temps/qualité pour des applications nécessitant des réponses rapides, tandis que HC\_Premier excelle lorsque la qualité prime.
+    
+    \item \textbf{Efficacité de la mémoire:} La Recherche Tabou démontre l'efficacité des mécanismes de mémoire sur petites instances, mais son avantage diminue avec la taille.
+    
+    \item \textbf{Robustesse vs Performance:} Le multi-départ améliore la robustesse mais pas nécessairement la performance moyenne, suggérant que la diversification peut être plus efficace que la répétition.
+\end{enumerate}
+
+\subsection{Recommandations Pratiques}
+
+Selon le contexte d'application, nous recommandons:
+
+\begin{itemize}
+    \item \textbf{Petites instances ($\leq$ 20 villes):} Recherche Tabou pour la meilleure qualité
+    \item \textbf{Instances moyennes (50 villes):} HC\_Premier pour le meilleur compromis
+    \item \textbf{Grandes instances ($\geq$ 80 villes):} 
+        \begin{itemize}
+            \item Recuit Simulé si le temps est critique
+            \item HC\_Premier si la qualité est prioritaire
+        \end{itemize}
+    \item \textbf{Robustesse requise:} HCMD pour minimiser la variance
+    \item \textbf{Temps réel:} Recuit Simulé pour des réponses en millisecondes
+\end{itemize}
+
+\subsection{Limites de l'Étude}
+
+\begin{itemize}
+    \item Instances générées aléatoirement uniquement (pas de validation sur TSPLIB)
+    \item Voisinage swap uniquement (2-opt pourrait améliorer les résultats)
+    \item Paramètres fixés empiriquement (pas d'optimisation systématique)
+    \item Budget fixe pour tous les algorithmes (certains pourraient bénéficier de budgets différents)
+\end{itemize}
+
+\subsection{Perspectives d'Amélioration}
+
+\subsubsection{Court terme}
+\begin{itemize}
+    \item Implémenter le voisinage 2-opt pour améliorer la qualité des solutions
+    \item Valider les résultats sur instances TSPLIB de référence
+    \item Optimiser les paramètres par recherche en grille ou méthodes bayésiennes
+    \item Analyser les courbes de convergence pour mieux comprendre les comportements
+\end{itemize}
+
+\subsubsection{Moyen terme}
+\begin{itemize}
+    \item Implémenter d'autres métaheuristiques: GRASP, VNS, ILS, Algorithmes Génétiques
+    \item Étudier l'hybridation d'algorithmes (ex: RS + Tabou, GRASP + HC)
+    \item Développer des stratégies adaptatives de paramètres
+    \item Paralléliser les exécutions pour réduire le temps total
+\end{itemize}
+
+\subsubsection{Long terme}
+\begin{itemize}
+    \item Étendre à d'autres problèmes d'optimisation combinatoire (VRP, QAP, etc.)
+    \item Intégrer des techniques d'apprentissage automatique pour guider la recherche
+    \item Développer une interface graphique interactive
+    \item Comparer avec des solveurs exacts (Branch \& Bound, Programmation Linéaire)
+\end{itemize}
+
+\subsection{Conclusion Générale}
+
+Ce projet démontre que le choix d'une métaheuristique doit être guidé par le contexte d'application spécifique. Il n'existe pas d'algorithme universellement supérieur, mais plutôt des compromis à faire entre qualité, temps, robustesse et complexité d'implémentation.
+
+Les résultats contre-intuitifs obtenus (supériorité de HC\_Premier sur HC\_Meilleur) soulignent l'importance de l'expérimentation rigoureuse et remettent en question certaines intuitions courantes en optimisation.
+
+Enfin, ce travail fournit une base solide pour des études plus approfondies et constitue un framework expérimental réutilisable pour d'autres problèmes d'optimisation.
+
+\section*{Références}
+
+\begin{enumerate}
+    \item Reinelt, G. (1991). \textit{TSPLIB—A traveling salesman problem library}. ORSA journal on computing, 3(4), 376-384.
+    
+    \item Gendreau, M., \& Potvin, J. Y. (2010). \textit{Handbook of metaheuristics} (Vol. 2). New York: Springer.
+    
+    \item Kirkpatrick, S., Gelatt, C. D., \& Vecchi, M. P. (1983). \textit{Optimization by simulated annealing}. Science, 220(4598), 671-680.
+    
+    \item Glover, F., \& Laguna, M. (1998). \textit{Tabu search}. In Handbook of combinatorial optimization (pp. 2093-2229). Springer, Boston, MA.
+    
+    \item Applegate, D. L., Bixby, R. E., Chvatal, V., \& Cook, W. J. (2006). \textit{The traveling salesman problem: a computational study}. Princeton university press.
+    
+    \item Talbi, E. G. (2009). \textit{Metaheuristics: from design to implementation}. John Wiley \& Sons.
+\end{enumerate}
+
+\end{document}

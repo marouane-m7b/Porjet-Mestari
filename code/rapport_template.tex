@@ -1,0 +1,314 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Configuration des listings Python
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray}
+}
+
+\title{Comparaison de Métaheuristiques pour le Problème du Voyageur de Commerce (TSP)}
+\author{Votre Nom\\Master SDIA/GESII\\ENSET Mohammedia}
+\date{Année Universitaire 2025-2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Contexte}
+Le problème du voyageur de commerce (TSP - Traveling Salesman Problem) est un problème classique d'optimisation combinatoire. Étant donné un ensemble de villes et les distances entre elles, l'objectif est de trouver le plus court chemin qui visite chaque ville exactement une fois et revient à la ville de départ.
+
+\subsection{Importance du TSP}
+Le TSP a de nombreuses applications pratiques:
+\begin{itemize}
+    \item Optimisation de tournées de livraison
+    \item Conception de circuits imprimés
+    \item Séquençage d'ADN
+    \item Planification de trajets
+\end{itemize}
+
+\subsection{Objectifs du Projet}
+Ce projet vise à:
+\begin{enumerate}
+    \item Implémenter plusieurs métaheuristiques pour résoudre le TSP
+    \item Comparer leurs performances sur différentes instances
+    \item Analyser leurs forces et faiblesses
+\end{enumerate}
+
+\section{Modélisation et Instances}
+
+\subsection{Modélisation Mathématique}
+
+Soit $n$ villes avec coordonnées $(x_i, y_i) \in \mathbb{R}^2$ pour $i = 0, \ldots, n-1$.
+
+La distance euclidienne entre deux villes $i$ et $j$ est:
+\begin{equation}
+d_{i,j} = \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2}
+\end{equation}
+
+Un tour est représenté par une permutation $\pi = (\pi_0, \pi_1, \ldots, \pi_{n-1})$ des villes.
+
+La fonction objectif à minimiser est:
+\begin{equation}
+f(\pi) = \sum_{k=0}^{n-1} d_{\pi_k, \pi_{(k+1) \bmod n}}
+\end{equation}
+
+\subsection{Instances Utilisées}
+
+Trois instances ont été générées aléatoirement:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Instance & Nombre de villes & Graine & Coordonnées \\
+\midrule
+A & 20 & 42 & $[0, 100]^2$ \\
+B & 50 & 123 & $[0, 100]^2$ \\
+C & 80 & 456 & $[0, 100]^2$ \\
+\bottomrule
+\end{tabular}
+\caption{Instances TSP utilisées}
+\end{table}
+
+\section{Métaheuristiques Étudiées}
+
+\subsection{Hill Climbing (HC)}
+
+\subsubsection{Principe}
+Le Hill Climbing est une méthode de recherche locale qui explore itérativement le voisinage de la solution courante.
+
+\subsubsection{Voisinage}
+Nous utilisons le voisinage \textit{swap}: échanger deux villes dans le tour.
+
+\subsubsection{Variantes}
+\begin{itemize}
+    \item \textbf{Meilleure amélioration (Best):} Explore tous les voisins et choisit le meilleur
+    \item \textbf{Première amélioration (First):} S'arrête au premier voisin améliorant
+\end{itemize}
+
+\subsection{Hill Climbing Multi-Départ (HCMD)}
+
+Relance le Hill Climbing depuis plusieurs solutions initiales aléatoires pour éviter les optima locaux de mauvaise qualité.
+
+\textbf{Paramètres:} 10 départs, budget divisé équitablement.
+
+\subsection{Recuit Simulé (RS)}
+
+\subsubsection{Principe}
+Inspiré du processus de recuit en métallurgie, accepte des solutions dégradantes avec une probabilité décroissante.
+
+\subsubsection{Règle d'acceptation}
+Pour une solution voisine $s'$ avec $\Delta = f(s') - f(s)$:
+\begin{equation}
+P(\text{accepter } s') = 
+\begin{cases}
+1 & \text{si } \Delta \leq 0 \\
+e^{-\Delta/T} & \text{si } \Delta > 0
+\end{cases}
+\end{equation}
+
+\subsubsection{Schéma de refroidissement}
+\begin{equation}
+T_{k+1} = \alpha \cdot T_k
+\end{equation}
+
+\textbf{Paramètres:} $T_0 = 100$, $\alpha = 0.95$, $T_{min} = 0.01$
+
+\subsection{Recherche Tabou (Bonus)}
+
+\subsubsection{Principe}
+Maintient une liste des mouvements récents interdits (tabous) pour éviter les cycles.
+
+\subsubsection{Critère d'aspiration}
+Un mouvement tabou est accepté s'il conduit à la meilleure solution globale trouvée.
+
+\textbf{Paramètres:} Tenure tabou = 10 mouvements
+
+\section{Implémentation}
+
+\subsection{Choix Techniques}
+\begin{itemize}
+    \item \textbf{Langage:} Python 3.12
+    \item \textbf{Bibliothèques:} NumPy (calculs), Matplotlib (visualisation)
+    \item \textbf{Architecture:} Modulaire (4 fichiers principaux)
+\end{itemize}
+
+\subsection{Structure du Code}
+\begin{lstlisting}
+modele_tsp.py      # Classe InstanceTSP
+algorithmes.py     # 5 metaheuristiques
+experimentation.py # Framework experimental
+visualisation.py   # Generation de graphiques
+\end{lstlisting}
+
+\section{Protocole Expérimental}
+
+\subsection{Paramètres}
+\begin{itemize}
+    \item \textbf{Budget:} 10\,000 évaluations par exécution
+    \item \textbf{Exécutions:} 30 par algorithme
+    \item \textbf{Total:} $5 \times 3 \times 30 = 450$ exécutions
+\end{itemize}
+
+\subsection{Mesures}
+Pour chaque algorithme et instance:
+\begin{itemize}
+    \item Meilleur coût trouvé
+    \item Coût moyen $\pm$ écart-type
+    \item Temps d'exécution moyen
+\end{itemize}
+
+\section{Résultats Numériques}
+
+\subsection{Instance A (20 villes)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Algorithme & Meilleur & Moyen & Écart-type & Temps (s) \\
+\midrule
+HC\_Meilleur & 386.43 & 463.89 & 47.83 & 0.0221 \\
+HC\_Premier & 418.03 & 481.15 & 36.31 & 0.0212 \\
+HCMD & 469.13 & 511.55 & 21.05 & 0.1020 \\
+RS & 474.00 & 594.95 & 56.53 & 0.0029 \\
+Tabou & \textbf{386.43} & \textbf{423.69} & 34.04 & 0.0982 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats sur Instance A}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{resultats/Instance_A_comparaison.png}
+\caption{Comparaison des algorithmes sur Instance A}
+\end{figure}
+
+\subsection{Instance B (50 villes)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Algorithme & Meilleur & Moyen & Écart-type & Temps (s) \\
+\midrule
+HC\_Meilleur & 1192.58 & 1331.90 & 50.79 & 0.2395 \\
+HC\_Premier & \textbf{848.32} & \textbf{1026.77} & 104.99 & 0.2637 \\
+HCMD & 1732.79 & 1904.30 & 60.49 & 0.2494 \\
+RS & 1291.59 & 1461.30 & 69.06 & 0.0065 \\
+Tabou & 1191.76 & 1323.16 & 65.42 & 0.2686 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats sur Instance B}
+\end{table}
+
+\subsection{Instance C (80 villes)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Algorithme & Meilleur & Moyen & Écart-type & Temps (s) \\
+\midrule
+HC\_Meilleur & 3059.81 & 3467.24 & 166.29 & 0.3716 \\
+HC\_Premier & \textbf{1353.79} & \textbf{1956.89} & 284.45 & 0.9322 \\
+HCMD & 3539.98 & 3766.32 & 105.49 & 0.4887 \\
+RS & 2560.55 & 2880.69 & 134.68 & 0.0114 \\
+Tabou & 3081.17 & 3468.97 & 167.85 & 0.4319 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats sur Instance C}
+\end{table}
+
+\section{Analyse et Discussion}
+
+\subsection{Qualité des Solutions}
+
+\subsubsection{Petites instances}
+Sur l'instance A (20 villes), la recherche tabou obtient le meilleur coût moyen (423.69), surpassant le hill climbing de 8.7\%.
+
+\subsubsection{Instances moyennes et grandes}
+Contre-intuitivement, HC\_Premier surpasse HC\_Meilleur sur les instances B et C, avec des améliorations respectives de 22.9\% et 43.6\%.
+
+\subsection{Temps de Calcul}
+
+Le recuit simulé est systématiquement le plus rapide (0.003-0.011s), soit 30 à 80 fois plus rapide que les autres méthodes. Cela s'explique par son exploration moins exhaustive du voisinage.
+
+\subsection{Robustesse}
+
+HCMD présente l'écart-type le plus faible sur les instances A et C, démontrant sa robustesse grâce aux multiples départs.
+
+\subsection{Passage à l'Échelle}
+
+\begin{itemize}
+    \item \textbf{RS:} Temps quasi-constant, excellent passage à l'échelle
+    \item \textbf{HC\_Premier:} Temps croît modérément, qualité maintenue
+    \item \textbf{HC\_Meilleur:} Dégradation notable de la qualité
+    \item \textbf{Tabou:} Efficace sur petites instances uniquement
+\end{itemize}
+
+\section{Conclusion et Perspectives}
+
+\subsection{Synthèse}
+
+Ce projet a permis de comparer 5 métaheuristiques sur 3 instances TSP, totalisant 450 exécutions. Les résultats montrent que:
+
+\begin{enumerate}
+    \item La première amélioration surpasse souvent la meilleure amélioration
+    \item Le recuit simulé offre le meilleur compromis temps/qualité
+    \item La recherche tabou excelle sur les petites instances
+    \item Le multi-départ améliore significativement la robustesse
+\end{enumerate}
+
+\subsection{Recommandations}
+
+\begin{itemize}
+    \item \textbf{Petites instances ($\leq$ 20 villes):} Recherche Tabou
+    \item \textbf{Instances moyennes (50 villes):} HC\_Premier
+    \item \textbf{Grandes instances ($\geq$ 80 villes):} Recuit Simulé
+    \item \textbf{Robustesse requise:} HCMD
+\end{itemize}
+
+\subsection{Perspectives}
+
+\begin{itemize}
+    \item Implémenter le voisinage 2-opt pour améliorer la qualité
+    \item Tester GRASP, VNS, et ILS
+    \item Valider sur instances TSPLIB
+    \item Étudier l'hybridation d'algorithmes
+    \item Paralléliser les exécutions
+\end{itemize}
+
+\section*{Références}
+
+\begin{enumerate}
+    \item Reinelt, G. (1991). TSPLIB—A traveling salesman problem library. ORSA journal on computing, 3(4), 376-384.
+    \item Gendreau, M., \& Potvin, J. Y. (2010). Handbook of metaheuristics (Vol. 2). New York: Springer.
+    \item Kirkpatrick, S., Gelatt, C. D., \& Vecchi, M. P. (1983). Optimization by simulated annealing. science, 220(4598), 671-680.
+\end{enumerate}
+
+\end{document}
