@@ -4,7 +4,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
-\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
 
 % Theme
 \usetheme{Madrid}
@@ -168,6 +168,90 @@ Package Python modulaire: \texttt{algorithmes\_metaheuristiques}
 % Section 3
 \section{Résultats}
 
+\begin{frame}{Instance A (20 villes)}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_A_comparaison.png}
+\end{center}
+\begin{itemize}
+    \item Tabou et HC\_Best: meilleurs résultats moyens
+    \item RS: plus grande variabilité
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Instance C (80 villes)}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_C_comparaison.png}
+\end{center}
+\begin{itemize}
+    \item VNS et ILS: gèrent bien la complexité
+    \item HC\_First surpasse HC\_Best
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Distribution des Solutions}
+\begin{center}
+\includegraphics[width=0.95\textwidth]{code/resultats/violin_plot.png}
+\end{center}
+\begin{itemize}
+    \item HCMD: distributions étroites (robuste)
+    \item RS: distributions larges (exploration)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Analyse Multi-Critères}
+\begin{center}
+\includegraphics[width=0.65\textwidth]{code/resultats/radar_chart.png}
+\end{center}
+\begin{itemize}
+    \item VNS et Tabou: excellente qualité
+    \item RS: le plus rapide
+    \item HCMD: le plus stable
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Compromis Temps vs Qualité}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{code/resultats/temps_vs_qualite.png}
+\end{center}
+\begin{itemize}
+    \item RS: rapide mais qualité moyenne
+    \item VNS/Tabou: lents mais haute qualité
+    \item HC\_First, GRASP, ILS: équilibrés
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Passage à l'Échelle}
+\begin{center}
+\includegraphics[width=0.95\textwidth]{code/resultats/passage_echelle.png}
+\end{center}
+\begin{itemize}
+    \item RS: temps constant
+    \item VNS et ILS: maintiennent bonnes performances
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Fiabilité des Algorithmes}
+\begin{center}
+\includegraphics[width=0.95\textwidth]{code/resultats/taux_succes.png}
+\end{center}
+\begin{itemize}
+    \item Tabou: 80-90\% de succès
+    \item VNS: 70-85\% de succès
+    \item RS: 40-60\% de succès
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Synthèse des Performances}
+\begin{center}
+\includegraphics[width=0.75\textwidth]{code/resultats/heatmap_performances.png}
+\end{center}
+\begin{itemize}
+    \item Vert: meilleur (1.0)
+    \item Rouge: moins bon
+    \item VNS: le plus équilibré
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Observations Principales}
 \begin{enumerate}
     \item \textbf{Contre-intuitivité:} HC\_First $>$ HC\_Best sur instances moyennes/grandes
@@ -183,6 +267,9 @@ Package Python modulaire: \texttt{algorithmes\_metaheuristiques}
     
     \vspace{0.3cm}
     \item \textbf{Algorithmes avancés:} GRASP, VNS, ILS offrent bon équilibre
+    
+    \vspace{0.3cm}
+    \item \textbf{VNS:} le plus équilibré sur tous les critères
 \end{enumerate}
 \end{frame}
 
