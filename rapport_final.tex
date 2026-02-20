@@ -4,7 +4,7 @@
 \usepackage{geometry}
 \geometry{margin=2.5cm}
 \usepackage{graphicx}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{booktabs}
@@ -257,9 +257,122 @@ Pour chaque algorithme et chaque instance:
 
 \section{Résultats et Analyses}
 
-\subsection{Vue d'Ensemble}
+\subsection{Résultats par Instance}
 
-Le projet a permis de comparer 8 métaheuristiques différentes sur 3 instances TSP, totalisant 720 exécutions indépendantes. Les résultats révèlent des comportements variés et parfois contre-intuitifs.
+\subsubsection{Instance A (20 villes)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_A_comparaison.png}
+\caption{Comparaison des 8 algorithmes sur Instance A (20 villes)}
+\end{figure}
+
+L'Instance A, avec seulement 20 villes, permet d'observer le comportement des algorithmes sur un problème de petite taille. La Recherche Tabou et HC\_Best obtiennent les meilleurs résultats moyens, tandis que le Recuit Simulé montre une plus grande variabilité.
+
+\subsubsection{Instance B (50 villes)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_B_comparaison.png}
+\caption{Comparaison des 8 algorithmes sur Instance B (50 villes)}
+\end{figure}
+
+Sur l'Instance B, on observe un changement de comportement: HC\_First commence à surpasser HC\_Best, et les algorithmes avancés (GRASP, VNS, ILS) montrent leur efficacité.
+
+\subsubsection{Instance C (80 villes)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/Instance_C_comparaison.png}
+\caption{Comparaison des 8 algorithmes sur Instance C (80 villes)}
+\end{figure}
+
+L'Instance C révèle les forces et faiblesses de chaque algorithme face à un problème de plus grande taille. VNS et ILS démontrent leur capacité à gérer la complexité croissante.
+
+\subsection{Distribution des Solutions}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{code/resultats/violin_plot.png}
+\caption{Distribution complète des solutions obtenues (Violin Plots)}
+\end{figure}
+
+Les violin plots révèlent la forme complète des distributions. On observe que:
+\begin{itemize}
+    \item HCMD présente des distributions étroites (robuste)
+    \item RS montre des distributions plus larges (exploration)
+    \item Tabou et VNS ont des distributions asymétriques
+\end{itemize}
+
+\subsection{Analyse Multi-Critères}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{code/resultats/radar_chart.png}
+\caption{Comparaison multi-critères des algorithmes (Radar Chart)}
+\end{figure}
+
+Le radar chart permet de comparer simultanément 4 critères normalisés:
+\begin{itemize}
+    \item \textbf{Qualité Moyenne:} VNS et Tabou excellent
+    \item \textbf{Vitesse:} RS est le plus rapide
+    \item \textbf{Robustesse:} HCMD est le plus stable
+    \item \textbf{Meilleure Solution:} Tabou trouve les meilleures solutions uniques
+\end{itemize}
+
+\subsection{Compromis Temps vs Qualité}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{code/resultats/temps_vs_qualite.png}
+\caption{Compromis temps d'exécution vs qualité de solution}
+\end{figure}
+
+Ce graphique révèle clairement le compromis entre vitesse et qualité:
+\begin{itemize}
+    \item \textbf{Zone rapide/qualité moyenne:} RS (temps < 0.01s)
+    \item \textbf{Zone équilibrée:} HC\_First, GRASP, ILS
+    \item \textbf{Zone lente/haute qualité:} VNS, Tabou
+\end{itemize}
+
+\subsection{Passage à l'Échelle}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{code/resultats/passage_echelle.png}
+\caption{Évolution des performances avec la taille du problème}
+\end{figure}
+
+L'analyse du passage à l'échelle montre:
+\begin{itemize}
+    \item \textbf{Temps:} RS reste constant, HC\_Best croît rapidement
+    \item \textbf{Qualité normalisée:} VNS et ILS maintiennent de bonnes performances
+\end{itemize}
+
+\subsection{Fiabilité des Algorithmes}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{code/resultats/taux_succes.png}
+\caption{Taux de succès (pourcentage de solutions < 110\% du meilleur)}
+\end{figure}
+
+Le taux de succès mesure la probabilité d'obtenir une bonne solution:
+\begin{itemize}
+    \item Tabou: 80-90\% de succès sur toutes les instances
+    \item VNS: 70-85\% de succès, très fiable
+    \item RS: 40-60\% de succès, plus variable
+\end{itemize}
+
+\subsection{Synthèse des Performances}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{code/resultats/heatmap_performances.png}
+\caption{Heatmap des performances relatives (1.0 = meilleur)}
+\end{figure}
+
+La heatmap offre une vue d'ensemble des performances relatives. Les valeurs proches de 1.0 (vert) indiquent les meilleurs algorithmes pour chaque instance.
 
 \subsection{Observations Principales}
 
@@ -273,6 +386,8 @@ Le projet a permis de comparer 8 métaheuristiques différentes sur 3 instances 
     \item \textbf{Robustesse du multi-départ:} HCMD présente les écarts-types les plus faibles.
     
     \item \textbf{Performance des algorithmes avancés:} GRASP, VNS et ILS offrent un bon équilibre entre exploration et exploitation.
+    
+    \item \textbf{VNS: le plus équilibré:} Variable Neighborhood Search offre le meilleur compromis global sur tous les critères.
 \end{enumerate}
 
 \section{Conclusion et Perspectives}

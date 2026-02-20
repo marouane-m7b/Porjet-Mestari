@@ -38,7 +38,7 @@ def main():
     
     # Étape 1: Expériences
     if not executer_commande(
-        "Étape 1/4: Exécution des expériences (30 runs × 8 algos × 3 instances)",
+        "Étape 1/5: Exécution des expériences (30 runs × 8 algos × 3 instances)",
         "experimentation.py"
     ):
         print("\n⚠️  Erreur lors des expériences. Arrêt.")
@@ -46,7 +46,7 @@ def main():
     
     # Étape 2: Visualisations de base
     if not executer_commande(
-        "Étape 2/4: Génération des visualisations de base",
+        "Étape 2/5: Génération des visualisations de base",
         "visualisation.py"
     ):
         print("\n⚠️  Erreur lors des visualisations. Arrêt.")
@@ -54,15 +54,23 @@ def main():
     
     # Étape 3: Graphiques avancés
     if not executer_commande(
-        "Étape 3/4: Génération des graphiques avancés",
+        "Étape 3/5: Génération des graphiques avancés",
         "graphiques_avances.py"
     ):
         print("\n⚠️  Erreur lors des graphiques avancés. Arrêt.")
         return
     
-    # Étape 4: Analyse
+    # Étape 4: Graphiques supplémentaires
     if not executer_commande(
-        "Étape 4/4: Analyse des résultats",
+        "Étape 4/5: Génération des graphiques supplémentaires",
+        "graphiques_supplementaires.py"
+    ):
+        print("\n⚠️  Erreur lors des graphiques supplémentaires. Arrêt.")
+        return
+    
+    # Étape 5: Analyse
+    if not executer_commande(
+        "Étape 5/5: Analyse des résultats",
         "analyse.py"
     ):
         print("\n⚠️  Erreur lors de l'analyse. Arrêt.")
@@ -86,7 +94,14 @@ def main():
        ├── temps_vs_qualite.png
        ├── passage_echelle.png
        ├── robustesse.png
-       └── heatmap_performances.png
+       ├── heatmap_performances.png
+       ├── violin_plot.png
+       ├── radar_chart.png
+       ├── taux_succes.png
+       ├── efficacite.png
+       └── pareto_front.png
+       
+   Total: 15 graphiques PNG
 
 📝 Prochaines étapes:
    1. Compiler le rapport: pdflatex rapport_template.tex
